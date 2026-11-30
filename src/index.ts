@@ -5,7 +5,15 @@ export * from "./lure/node/Mapped"
 export * from "./lure/node/Changeable"
 export * from "./lure/node/Queried"
 export * from "./lure/node/jsx-runtime"
-export { T, replaceChildren, removeChild, appendChild } from "./lure/context/Utils"
+export {
+    T,
+    replaceChildren,
+    removeChild,
+    appendChild,
+    installLurDOMPatch,
+    uninstallLurDOMPatch,
+    isLurDOMPatchInstalled,
+} from "./lure/context/Utils"
 export { setExitLayerDefaults, isExitLayerEnabled, ensureExitHost, isExitVisibilityHidden, runExitLayer } from "./lure/context/ExitLayer"
 export type { ExitLayerOptions, ExitLayerResult } from "./lure/context/ExitLayer"
 
@@ -128,3 +136,15 @@ export * from "./interactive/modules/ScrollBar"
 //
 export * from "./utils/math"
 export * from "./utils/text/decodeToastMessage"
+
+//
+// Astro island support — helpers only (no DOM, safe for SSR).
+export {
+    lureComponent,
+    isLureComponent,
+    describeLureTree,
+    serializeLureTree,
+    LURE_ASTRO_MARKER,
+    type LureNode,
+    type LureRenderOptions,
+} from "./lure/astro/astro-server"

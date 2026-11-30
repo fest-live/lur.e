@@ -41,6 +41,9 @@
         "./package.json": "./package.json",
         "./dist/index.js": "./dist/lure.js",
         "./index.js": "./dist/lure.js",
+        "./astro": "./src/lure/astro/astro.ts",
+        "./astro-client": "./src/lure/astro/astro-client.ts",
+        "./astro-server": "./src/lure/astro/astro-server.ts",
         "./src/lure/node/jsx-runtime": "./src/lure/node/jsx-runtime/index.ts",
         "./src/lure/node/jsx-dev-runtime": "./src/lure/node/jsx-dev-runtime/index.ts",
         "./base64-data": {
@@ -95,7 +98,8 @@
         "@fest-lib/uniform": ">=0.1.0"
     },
     "scripts": {
-        "test": "npm run test:linker && npm run test:interaction && npm run test:placement && npm run test:overlay-host && npm run test:trigger-core && npm run test:form-binding",
+        "test": "npm run test:linker && npm run test:interaction && npm run test:placement && npm run test:overlay-host && npm run test:trigger-core && npm run test:form-binding && npm run test:astro",
+        "test:astro": "node ./scripts/run-astro-tests.mjs",
         "test:linker": "node ./scripts/run-linker-tests.mjs",
         "test:interaction": "node ./scripts/run-interaction-tests.mjs",
         "test:placement": "node ./scripts/run-placement-tests.mjs",

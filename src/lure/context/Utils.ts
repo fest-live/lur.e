@@ -422,4 +422,25 @@ export function installLurDOMPatch(realm = globalThis) {
     patched.add(proto);
 }
 
-installLurDOMPatch();
+/*
+ * WHY: the DOM patch is NOT installed on import. It replaces shared
+ * `HTMLElement.prototype` methods (`append`, `appendChild`, …) so LUR.E's
+ * reactive proxies can be handed to native DOM APIs — that changes the
+ * behaviour of EVERY DOM call in the page, including calls made by other
+ * frameworks (Solid, React, Preact…), and fights with any library that wraps
+ * the same methods.
+ *
+ * INVARIANT: LUR.E keeps its DOM model; only the global prototype patch is
+ * opt-in. A host that mixes LUR.E with another framework never installs it.
+ * A host that uses LUR.E alone calls {@link installLurDOMPatch} once at boot.
+ */
+/* installLurDOMPatch(); */
+
+// WHY?!
+export function uninstallLurDOMPatch(realm = globalThis) {
+
+}
+
+export function isLurDOMPatchInstalled(realm = globalThis) {
+
+}

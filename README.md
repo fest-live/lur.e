@@ -85,11 +85,62 @@ bindDraggable(target, () => console.log("drag end"));
 
 OPFS / file helpers (`pickFile`, `saveFile`, markdown asset bind), clipboard, history, scrollbar, voice input, theme / color engines. Subpath: `@fest-lib/lure/markdown-assets`. JSX: `jsxFactory` → `createElement` (`@fest-lib/lure/src/lure/node/jsx-runtime`).
 
+## Framework compatibility
+
+LUR.E does not publish framework globals. Importing it does **not** define
+`globalThis.createElement` / `Fragment` / `render` — those belong to whichever
+JSX runtime the page actually uses (React, Preact, Solid, …). The classic
+transform is opt-in:
+
+```ts
+import { installJsxGlobals } from "@fest-lib/lure/src/lure/node/jsx-runtime";
+installJsxGlobals(); // returns a disposer
+```
+
+The `HTMLElement.prototype` DOM patch (it lets LUR.E proxies be passed to
+native DOM APIs) is **not** installed on import either — it would change every
+DOM call on the page. Install it once at boot if the app uses LUR.E alone:
+
+```ts
+import { installLurDOMPatch, uninstallLurDOMPatch } from "@fest-lib/lure";
+installLurDOMPatch();
+```
+
+## Astro islands
+
+`@fest-lib/lure/astro` registers LUR.E as an Astro renderer. The DOM model is
+unchanged — the renderer only serializes a LUR.E tree to HTML on the server and
+mounts it in the browser.
+
+```js
+// astro.config.mjs
+import { defineConfig } from "astro/config";
+import lure from "@fest-lib/lure/astro";
+
+export default defineConfig({ integrations: [lure()] });
+```
+
+```ts
+// my-component.ts
+import { E, H, lureComponent } from "@fest-lib/lure";
+
+export default lureComponent((props) =>
+    E("div", { attributes: { class: props.cls } }, [H("<span>hi</span>")])
+);
+```
+
+```astro
+---
+import MyComponent from "./my-component.ts";
+---
+<MyComponent cls="panel" client:load />
+```
+
 ## Workspace
 
 ```bash
 cd modules/projects/lur.e
-npm test                 # linker, interaction, placement, overlay-host, trigger-core, form-binding
+npm test                 # linker, interaction, placement, overlay-host, trigger-core, form-binding, astro
 npm run demo
 npm run build
 npm run publish

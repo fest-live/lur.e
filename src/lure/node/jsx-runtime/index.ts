@@ -85,7 +85,64 @@ export const jsx = (type: any, props: any, _key?: any) => createElement(type, pr
 export const jsxs = jsx;
 export const jsxDEV = (type: any, props: any, _key?: any, _isStatic?: boolean, _source?: any, _self?: any) => createElement(type, props ?? {});
 
-//
-globalThis["createElement"] = createElement;
-globalThis["Fragment"] = Fragment;
-globalThis["render"] = createElement;
+/*
+ * COMPAT: the JSX factory used to be published as `globalThis.createElement` /
+ * `globalThis.Fragment` / `globalThis.render`. That collided with every other
+ * JSX runtime in the page (React's `createElement`, Preact's `render`,
+ * Solid's `createElement`) and made a page that mixes frameworks pick the wrong
+ * one at random.
+ *
+ * INVARIANT: importing this module must NOT write framework globals. A host
+ * that wants the classic (non-automatic) JSX transform opts in explicitly via
+ * {@link installJsxGlobals}; everything else uses the ESM exports above.
+ */
+const JSX_GLOBALS_SYMBOL = Symbol.for("fest.jsx.globals");
+
+type JsxGlobalHost = {
+    createElement?: unknown;
+    Fragment?: unknown;
+    render?: unknown;
+};
+
+/**
+ * Publish the classic JSX factory on `globalThis` — opt-in only.
+ *
+ * WHY: `jsx: "transform"` / `jsxFactory: "createElement"` setups and legacy
+ * scripts expect a global factory. Installing it is a deliberate choice, so
+ * it never happens on import.
+ *
+ * @returns a disposer that removes only the globals this call installed.
+ */
+export const installJsxGlobals = (host: JsxGlobalHost = globalThis as JsxGlobalHost): (() => void) => {
+    const previous = {
+        createElement: host.createElement,
+        Fragment: host.Fragment,
+        render: host.render,
+    };
+    const had = {
+        createElement: "createElement" in host,
+        Fragment: "Fragment" in host,
+        render: "render" in host,
+    };
+
+    host.createElement = createElement;
+    host.Fragment = Fragment;
+    host.render = createElement;
+
+    // Mark the owner so a second copy of this module does not fight the first.
+    (globalThis as any)[JSX_GLOBALS_SYMBOL] = { createElement, Fragment, render: createElement };
+
+    return () => {
+        if (had.createElement) host.createElement = previous.createElement;
+        else delete host.createElement;
+        if (had.Fragment) host.Fragment = previous.Fragment;
+        else delete host.Fragment;
+        if (had.render) host.render = previous.render;
+        else delete host.render;
+        delete (globalThis as any)[JSX_GLOBALS_SYMBOL];
+    };
+};
+
+/** The JSX globals installed by {@link installJsxGlobals}, if any. */
+export const getJsxGlobals = (): { createElement: typeof createElement; Fragment: typeof Fragment; render: typeof createElement } | null =>
+    (globalThis as any)[JSX_GLOBALS_SYMBOL] ?? null;
