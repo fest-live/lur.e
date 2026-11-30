@@ -11,7 +11,7 @@
 import { unwrap, affected } from "@fest-lib/object";
 import { $virtual, $mapped } from "../core/Binding";
 import { isElement, isValidParent } from "@fest-lib/dom";
-import { hasValue, isNotEqual, isPrimitive } from "@fest-lib/core";
+import { hasValue, isNotEqual, isPrimitive, isPromise } from "@fest-lib/core";
 import { appear, disappear, dispatchLifecycleEvent, waitElementAnimations } from "@fest-lib/style-lib";
 import type { AnimationOptions } from "@fest-lib/style-lib";
 import { isExitLayerEnabled, isExitVisibilityHidden, runExitLayer } from "./ExitLayer";
@@ -65,7 +65,7 @@ globalThis[$promiseResolvedMapSymbol] ??= new WeakMap();
 export const $promiseResolvedMap = globalThis[$promiseResolvedMapSymbol];
 
 //
-const $makePromisePlaceholder = (promised, getNodeCb)=>{
+const $makePromisePlaceholder = (promised, getNodeCb?)=>{
     if ($promiseResolvedMap?.has?.(promised)) {
         return $promiseResolvedMap?.get?.(promised);
     }
@@ -368,7 +368,11 @@ const patched = new WeakSet();
 // WHY: DOM patch needs proxy→element unwrap; named unwrapProxy so the
 // @fest-lib/object `unwrap` (observable $extractKey$) stays visible to
 // appendArray/appendChild/removeNotExists, which expect it.
-const unwrapProxy = (value) => value?.element ?? value;
+const unwrapProxy = (value) => {
+    const element = value?.element ?? value;
+    if (isPromise(element)) return $makePromisePlaceholder(value);
+    return element;
+}
 
 // null — обработать все аргументы; массив — только указанные позиции.
 const methods = {
