@@ -1,3 +1,4 @@
+import { afterYield } from "@fest-lib/core";
 /*
  * Filename: ScrollBar.ts
  * FullPath: modules/projects/lur.e/src/interactive/modules/ScrollBar.ts
@@ -326,10 +327,10 @@ export class ScrollBar {
         const ro = new ResizeObserver(() => update());
         ro.observe(this.content);
         ro.observe(this.scrollbar);
-        const mo = new MutationObserver(() => scheduler?.yield?.()?.then?.(update));
+        const mo = new MutationObserver(() => afterYield(update));
         mo.observe(this.content, { childList: true, subtree: true, characterData: true });
 
-        scheduler?.yield?.()?.then?.(update);
+        afterYield(update);
         requestAnimationFrame(update);
 
         this._thumbSyncCleanup = () => {

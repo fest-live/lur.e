@@ -4,7 +4,7 @@ import { attrLink, valueLink, checkedLink, valueAsNumberLink, localStorageLink, 
 import { addEvent, handleAttribute } from "@fest-lib/dom";
 import { getPadding } from "@fest-lib/style-lib";
 import { elMap } from "./Binding";
-import { isValidObj, WRef } from "@fest-lib/core";
+import { isValidObj, WRef, afterYield } from "@fest-lib/core";
 // Keep this low-level ref module independent from the barrel export.
 import { operated } from "../../utils/math/Operations";
 import type { observeValid } from "@fest-lib/object";
@@ -68,7 +68,7 @@ export const scrollSize  = (source: HTMLElement, axis: number = 0, inputChange?:
     affected(conRef, (vl: any)=>{ recompute?.(); });
     addEvent(inputChange || source, "input" , ()=>{ recompute?.(); });
     addEvent(inputChange || source, "change", ()=>{ recompute?.(); });
-    scheduler?.yield?.()?.then?.(()=>{ recompute?.(); });
+    afterYield(()=>{ recompute?.(); });
     return percent;
 }
 
@@ -97,7 +97,7 @@ export const paddingBoxSize  = (source: HTMLElement, axis: number, inputChange?:
     affected(scroll, (vl: any)=>{ recompute?.(); });
     addEvent(inputChange || source, "input" , ()=>{ recompute?.(); });
     addEvent(inputChange || source, "change", ()=>{ recompute?.(); });
-    scheduler?.yield?.()?.then?.(()=>{ recompute?.(); });
+    afterYield(()=>{ recompute?.(); });
     return content;
 }
 

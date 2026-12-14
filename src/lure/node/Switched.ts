@@ -1,6 +1,6 @@
 import { addToCallChain, affected, $trigger } from "@fest-lib/object";
 import { appendFix, getNode, removeChild, replaceOrSwap } from "../context/Utils";
-import { contextify, isNotEqual, inProxy } from "@fest-lib/core";
+import { contextify, isNotEqual, inProxy, afterYield } from "@fest-lib/core";
 import { isElement, isValidParent } from "@fest-lib/dom";
 
 //
@@ -52,7 +52,7 @@ export class SwM implements SwitchedParams {
         }
 
         //
-        scheduler?.yield?.()?.then?.(() => {
+        afterYield(() => {
             const theirParent = isValidParent(element?.parentElement) ? element?.parentElement : this.boundParent;
             this.boundParent ??= isValidParent(theirParent) ?? this.boundParent;
         });

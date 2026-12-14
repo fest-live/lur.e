@@ -1,0 +1,60 @@
+import { numberRef } from "@fest-lib/object";
+export declare class Vector3D {
+    private _x;
+    private _y;
+    private _z;
+    constructor(x?: number | ReturnType<typeof numberRef>, y?: number | ReturnType<typeof numberRef>, z?: number | ReturnType<typeof numberRef>);
+    get x(): number | ReturnType<typeof numberRef>;
+    set x(value: number | ReturnType<typeof numberRef>);
+    get y(): number | ReturnType<typeof numberRef>;
+    set y(value: number | ReturnType<typeof numberRef>);
+    get z(): number | ReturnType<typeof numberRef>;
+    set z(value: number | ReturnType<typeof numberRef>);
+    get 0(): any;
+    get 1(): any;
+    get 2(): any;
+    toArray(): any[];
+    clone(): Vector3D;
+    set(x: number, y: number, z: number): this;
+    copy(v: Vector3D): this;
+}
+export declare const vector3Ref: (x?: number | ReturnType<typeof numberRef>, y?: number | ReturnType<typeof numberRef>, z?: number | ReturnType<typeof numberRef>) => Vector3D;
+export declare class Matrix3D {
+    private _elements;
+    constructor(a?: number | ReturnType<typeof numberRef>, b?: number | ReturnType<typeof numberRef>, c?: number | ReturnType<typeof numberRef>, d?: number | ReturnType<typeof numberRef>, e?: number | ReturnType<typeof numberRef>, f?: number | ReturnType<typeof numberRef>, g?: number | ReturnType<typeof numberRef>, h?: number | ReturnType<typeof numberRef>, i?: number | ReturnType<typeof numberRef>);
+    get elements(): any[];
+    get m00(): number | ReturnType<typeof numberRef>;
+    get m01(): number | ReturnType<typeof numberRef>;
+    get m02(): number | ReturnType<typeof numberRef>;
+    get m10(): number | ReturnType<typeof numberRef>;
+    get m11(): number | ReturnType<typeof numberRef>;
+    get m12(): number | ReturnType<typeof numberRef>;
+    get m20(): number | ReturnType<typeof numberRef>;
+    get m21(): number | ReturnType<typeof numberRef>;
+    get m22(): number | ReturnType<typeof numberRef>;
+    set m00(value: number | ReturnType<typeof numberRef>);
+    set m01(value: number | ReturnType<typeof numberRef>);
+    set m02(value: number | ReturnType<typeof numberRef>);
+    set m10(value: number | ReturnType<typeof numberRef>);
+    set m11(value: number | ReturnType<typeof numberRef>);
+    set m12(value: number | ReturnType<typeof numberRef>);
+    set m20(value: number | ReturnType<typeof numberRef>);
+    set m21(value: number | ReturnType<typeof numberRef>);
+    set m22(value: number | ReturnType<typeof numberRef>);
+    get 0(): any;
+    get 1(): any;
+    get 2(): any;
+    get 3(): any;
+    get 4(): any;
+    get 5(): any;
+    get 6(): any;
+    get 7(): any;
+    get 8(): any;
+    toArray(): any[];
+    clone(): Matrix3D;
+    set(a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number): this;
+    identity(): this;
+    copy(m: Matrix3D): this;
+}
+export declare const matrix3x3Ref: (a?: number | ReturnType<typeof numberRef>, b?: number | ReturnType<typeof numberRef>, c?: number | ReturnType<typeof numberRef>, d?: number | ReturnType<typeof numberRef>, e?: number | ReturnType<typeof numberRef>, f?: number | ReturnType<typeof numberRef>, g?: number | ReturnType<typeof numberRef>, h?: number | ReturnType<typeof numberRef>, i?: number | ReturnType<typeof numberRef>) => Matrix3D;
+//# sourceMappingURL=Point3D.d.ts.map

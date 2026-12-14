@@ -1,3 +1,4 @@
+import { afterYield } from "@fest-lib/core";
 /**
  * Visual code overlay locked to a text host (code / textarea / contenteditable).
  *
@@ -170,7 +171,7 @@ const watchHostRemoval = (host: HTMLElement, onGone: () => void): (() => void) =
      * removed the overlay but left `code-highlight-source` on `<code>`. */
     if (host.isConnected) bind();
     else {
-        scheduler?.yield?.()?.then?.(bind);
+        afterYield(bind);
         requestAnimationFrame(bind);
     }
     return () => observer?.disconnect();
@@ -333,7 +334,7 @@ export const attachCodeOverlay = (
             }
             if (!supportsAnchorPositioning()) pinOverlayToHost(host, overlay);
         } finally {
-            scheduler?.yield?.()?.then?.(() => {
+            afterYield(() => {
                 metricsBusy = false;
             });
         }

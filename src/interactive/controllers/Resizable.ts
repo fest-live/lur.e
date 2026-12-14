@@ -1,6 +1,6 @@
 import { bbh, bbw, cbh, cbw, ROOT, type InteractStatus, RAFBehavior } from "@fest-lib/dom";
 import { makeShiftTrigger, doObserve } from "./Trigger";
-import { clamp } from "@fest-lib/core";
+import { clamp, afterYield } from "@fest-lib/core";
 
 //
 import { numberRef } from "@fest-lib/object";
@@ -47,7 +47,7 @@ export class ResizeHandler {
             holder?.style?.removeProperty?.("will-change");
             //holder?.style?.setProperty("--resize-x", "0");
             //holder?.style?.setProperty("--resize-y", "0");
-            scheduler?.yield?.()?.then?.(()=>{
+            afterYield(()=>{
                 holder?.removeAttribute?.("data-resizing");
             });
         };

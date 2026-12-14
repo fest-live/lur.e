@@ -1,0 +1,19 @@
+export declare const boolDepIconRef: (cnd: any) => any;
+export declare const indicationRef: (ref: any) => any;
+export declare const reactiveInputPosition: (input: HTMLInputElement, container?: HTMLElement) => any;
+export declare const reactiveInputHandleTransform: (input: HTMLInputElement, container?: HTMLElement) => any;
+export declare const convertValueToPointer: (input: any) => number;
+export declare const convertPointerToValueShift: (input: any, shift: any, container: any) => number;
+export declare const correctValue: (input: any, val: any) => any;
+export declare const convertPointerToValue: (input: any, relateFromCorner: any, container: any) => any;
+export declare const getValueWithShift: (input: any, valueShift: any) => any;
+export declare const setInputValue: (input: any, value: any) => void;
+export declare const setValueByShift: (input: any, valueShift: any) => void;
+export declare const setValueByPointer: (input: any, pointer: any, container: any) => void;
+export declare const resolveDragging: (input: any, dragging: any, container: any) => number[];
+export declare const getInputValues: (inp: any) => [number, number, number];
+export declare const progress: (value: any, min: any, max: any) => number;
+export declare const getClampedValue: (inp: any) => number;
+export declare const clampedValueRef: (inp: any) => any;
+export declare const dragSlider: (thumb: any, handler: any, input: any) => () => void;
+//# sourceMappingURL=InputExt.d.ts.map

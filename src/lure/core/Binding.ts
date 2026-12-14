@@ -16,16 +16,7 @@ import {
     getEventTarget,
     handleStyleChange,
 } from "@fest-lib/dom";
-import {
-    $getValue,
-    camelToKebab,
-    $set,
-    toRef,
-    deref,
-    isNotEqual,
-    handleListeners,
-    $avoidTrigger,
-} from "@fest-lib/core";
+import { $getValue, camelToKebab, $set, toRef, deref, isNotEqual, handleListeners, $avoidTrigger, afterYield } from "@fest-lib/core";
 
 import {
     bindAnimatedStyle,
@@ -623,7 +614,7 @@ export const bindWhileConnected = (element: Element | null | undefined, bind: ()
 
     if (mo && root) mo.observe(root, { childList: true, subtree: true });
 
-    scheduler?.yield?.()?.then?.(() => ensureBound());
+    afterYield(() => ensureBound());
 
     return () => {
         disposed = true;

@@ -3,7 +3,7 @@
  * use `fest/dom` `resolveGridCellFromClientPoint` + Veela `compute_grid_item_cell` / `.ui-launcher-grid`.
  */
 import { getBoundingOrientRect, orientOf, addEvent, addEvents, removeEvent } from "@fest-lib/dom";
-import { cvt_cs_to_os, withCtx } from "@fest-lib/core";
+import { cvt_cs_to_os, withCtx, hasSchedulerYield, afterYield } from "@fest-lib/core";
 import { vector2Ref } from "../../utils/math/Point2D";
 
 //
@@ -156,7 +156,7 @@ interface PointerObject {
 };
 
 const schedule = (cb) => {
-    return (typeof scheduler != "undefined") ? scheduler?.yield?.()?.then?.(cb) : queueMicrotask(cb);
+    return hasSchedulerYield() ? afterYield(cb) : queueMicrotask(cb);
 }
 
 //

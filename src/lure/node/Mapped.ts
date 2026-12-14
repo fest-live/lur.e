@@ -11,7 +11,7 @@ import { iterated } from "@fest-lib/object";
 import { $mapped } from "../core/Binding";
 import { appendArray, getNode, removeChild } from "../context/Utils";
 import { makeUpdater, reformChildren } from "../context/ReflectChildren";
-import { canBeInteger, isObservable, isPrimitive } from "@fest-lib/core";
+import { canBeInteger, isObservable, isPrimitive, afterYield } from "@fest-lib/core";
 import { isValidParent } from "@fest-lib/dom";
 import { appear } from "@fest-lib/style-lib";
 import type { AnimationOptions } from "@fest-lib/style-lib";
@@ -364,7 +364,7 @@ class Mp {
         this.boundParent ??= isValidParent(theirParent) ?? this.boundParent;
 
         //
-        scheduler?.yield?.()?.then?.(() => {
+        afterYield(() => {
             const theirParent = isValidParent(existsNode?.parentElement) ? existsNode?.parentElement : this.boundParent;
             this.boundParent ??= isValidParent(theirParent) ?? this.boundParent;
         });
@@ -385,7 +385,7 @@ class Mp {
         this.boundParent ??= isValidParent(theirParent) ?? this.boundParent;
 
         //
-        scheduler?.yield?.()?.then?.(() => {
+        afterYield(() => {
             const theirParent = isValidParent(children?.parentElement) ? children?.parentElement : this.boundParent;
             this.boundParent ??= isValidParent(theirParent) ?? this.boundParent;
         });

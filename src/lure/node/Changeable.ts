@@ -6,7 +6,7 @@
 import { affected } from "@fest-lib/object";
 import { elMap, getNode, removeChild, T } from "../context/Utils";
 import { makeUpdater } from "../context/ReflectChildren";
-import { isPrimitive, hasValue } from "@fest-lib/core";
+import { isPrimitive, hasValue, afterYield } from "@fest-lib/core";
 import { indexOf, isValidParent } from "@fest-lib/dom";
 import { $mapped } from "../core/Binding";
 import type { AnimationOptions } from "@fest-lib/style-lib";
@@ -158,7 +158,7 @@ class Ch {
         this.boundParent ??= isValidParent(theirParent) ?? this.boundParent;
 
         //
-        scheduler?.yield?.()?.then?.(() => {
+        afterYield(() => {
             const theirParent = isValidParent(existsNode?.parentElement) ? existsNode?.parentElement : this.boundParent;
             this.boundParent ??= isValidParent(theirParent) ?? this.boundParent;
         })
@@ -174,7 +174,7 @@ class Ch {
         this.boundParent ??= isValidParent(theirParent) ?? this.boundParent;
 
         //
-        scheduler?.yield?.()?.then?.(() => {
+        afterYield(() => {
             const theirParent = isValidParent(children?.parentElement) ? children?.parentElement : this.boundParent;
             this.boundParent ??= isValidParent(theirParent) ?? this.boundParent;
         })

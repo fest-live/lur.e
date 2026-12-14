@@ -11,7 +11,7 @@
 import { unwrap, affected } from "@fest-lib/object";
 import { $virtual, $mapped } from "../core/Binding";
 import { isElement, isValidParent } from "@fest-lib/dom";
-import { hasValue, isNotEqual, isPrimitive, isPromise } from "@fest-lib/core";
+import { hasValue, isNotEqual, isPrimitive, isPromise, afterYield } from "@fest-lib/core";
 import { appear, disappear, dispatchLifecycleEvent, waitElementAnimations } from "@fest-lib/style-lib";
 import type { AnimationOptions } from "@fest-lib/style-lib";
 import { isExitLayerEnabled, isExitVisibilityHidden, runExitLayer } from "./ExitLayer";
@@ -77,7 +77,7 @@ const $makePromisePlaceholder = (promised, getNodeCb?)=>{
         $promiseResolvedMap?.set?.(promised, element);
 
         // avoid vain (not) replacement
-        scheduler?.yield?.()?.then?.(() => {
+        afterYield(() => {
             try {
                 if (typeof comment?.replaceWith == "function") {
                     if (!comment?.isConnected) return;

@@ -1,6 +1,6 @@
 import { addToCallChain, observe, affected, unaffected } from "@fest-lib/object";
 import { handleAttribute, handleProperty, namedStoreMaps, observeAttribute, observeBySelector, includeSelf, setChecked, getEventTarget, handleStyleChange } from "@fest-lib/dom";
-import { $getValue, camelToKebab, $set, toRef, deref, isNotEqual, handleListeners, $avoidTrigger } from "@fest-lib/core";
+import { $getValue, camelToKebab, $set, toRef, deref, isNotEqual, handleListeners, $avoidTrigger, afterYield } from "@fest-lib/core";
 import {
     handleAnimatedStyleChange,
     handleTransitionStyleChange,
@@ -527,7 +527,7 @@ export const bindWhileConnected = (element: Element | null | undefined, bind: ()
     if (mo && root) mo.observe(root, { childList: true, subtree: true });
 
     // Initial check (after current tick) to allow callers that just created the element.
-    scheduler?.yield?.()?.then?.(() => ensureBound());
+    afterYield(() => ensureBound());
 
     return () => {
         disposed = true;

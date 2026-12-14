@@ -1,3 +1,4 @@
+import { afterYield } from "@fest-lib/core";
 /*
  * Filename: Clipboard.ts
  * FullPath: modules/projects/lur.e/src/interactive/modules/Clipboard.ts
@@ -48,10 +49,6 @@ const scheduleClipboardFrame = (cb: FrameRequestCallback | (() => void)): void =
         const channel = new MessageChannel();
         channel.port1.onmessage = () => (cb as () => void)();
         channel.port2.postMessage(undefined);
-        return;
-    }
-    if (typeof scheduler?.yield == "function") {
-        scheduler?.yield?.()?.then?.(() => (cb as () => void)());
         return;
     }
     if (typeof queueMicrotask === "function") {

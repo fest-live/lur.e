@@ -23,7 +23,7 @@ interface DragHandlerOptions {
 const _LOG_ = (...args)=>{ console.log(...args); return args?.[0]; };
 
 const schedule = (cb) => {
-    return (typeof scheduler != "undefined") ? scheduler?.yield?.()?.then?.(cb) : queueMicrotask(cb);
+    return hasSchedulerYield() ? afterYield(cb) : queueMicrotask(cb);
 }
 
 //

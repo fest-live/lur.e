@@ -1,0 +1,27 @@
+{
+    "extends": "./tsconfig.json",
+    "include": [
+        "./src/**/*.ts"
+    ],
+    "exclude": [
+        "./dist/**/*",
+        "./externals/**/*",
+        "./src/**/*.js",
+        "./src/**/*.jsx",
+        "./test/**/*",
+        "./.tmp-tests/**/*"
+    ],
+    "compilerOptions": {
+        "rootDir": "./src",
+        "outDir": "./dist",
+        "noEmit": false,
+        "emitDeclarationOnly": true,
+        "declaration": true,
+        "declarationMap": true,
+        "inlineSourceMap": false,
+        "inlineSources": false,
+        "sourceMap": false,
+        "noEmitOnError": false,
+        "skipLibCheck": true
+    }
+}

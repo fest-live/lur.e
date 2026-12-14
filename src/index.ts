@@ -1,5 +1,10 @@
-export * from "./lure/node/Bindings"
+/* WHY: side-effect — register the runtime diagnostics so an app (or an agent)
+ * can inspect LUR.E's caches and undo a leaked DOM prototype patch. */
+import { installLureDiagnostics } from "./runtime/diagnostics";
+installLureDiagnostics();
+export * from "./runtime/diagnostics";
 
+export * from "./lure/node/Bindings"
 export * from "./lure/node/Switched"
 export * from "./lure/node/Mapped"
 export * from "./lure/node/Changeable"

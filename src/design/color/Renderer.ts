@@ -1,7 +1,7 @@
 import { RAFBehavior } from "@fest-lib/dom";
 
 const schedule = (cb) => {
-    return (typeof scheduler != "undefined") ? scheduler?.yield?.()?.then?.(cb) : queueMicrotask(cb);
+    return hasSchedulerYield() ? afterYield(cb) : queueMicrotask(cb);
 }
 
 //

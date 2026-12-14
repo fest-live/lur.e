@@ -1,0 +1,25 @@
+import type { refType } from "@fest-lib/object";
+import { numberRef } from "@fest-lib/object";
+import type { observeValid } from "@fest-lib/object";
+export declare const makeRef: <T = any>(host?: any, type?: any, link?: any, ...args: any[]) => T extends object ? observeValid<T> | refType<T> : refType<T>;
+export declare const orientRef: (host?: any, ...args: any[]) => any;
+export declare const attrRef: (host?: any, ...args: any[]) => any;
+export declare const datasetRef: (host?: any, ...args: any[]) => any;
+export declare const stylePropRef: (host?: any, ...args: any[]) => any;
+export declare const cssVarRef: (host?: any, ...args: any[]) => any;
+export declare const valueRef: (host?: any, ...args: any[]) => any;
+export declare const radioValueRef: (host?: any, ...args: any[]) => any;
+export declare const valueAsNumberRef: (host?: any, ...args: any[]) => any;
+export declare const localStorageRef: (...args: any[]) => any;
+export declare const sizeRef: (host?: any, ...args: any[]) => any;
+export declare const checkedRef: (host?: any, ...args: any[]) => any;
+export declare const scrollRef: (host?: any, ...args: any[]) => any;
+export declare const visibleRef: (host?: any, ...args: any[]) => any;
+export declare const matchMediaRef: (...args: any[]) => any;
+export declare const hashTargetRef: (...args: any[]) => any;
+export declare const makeWeakRef: (/*host?: any,*/ initial?: any, behavior?: any) => any;
+export declare const scrollSize: (source: HTMLElement, axis?: number, inputChange?: any | null) => any;
+export declare const reactiveScrollbarSize: (source: HTMLElement, axis: number, contentSize: ReturnType<typeof numberRef>) => any;
+export declare const paddingBoxSize: (source: HTMLElement, axis: number, inputChange?: any | null) => any;
+export declare const pointerEventRef: (host?: any, ...args: any[]) => any;
+//# sourceMappingURL=Refs.d.ts.map

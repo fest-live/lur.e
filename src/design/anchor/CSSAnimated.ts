@@ -4,7 +4,7 @@
 // Animates when bound with style property, by change value
 
 import { numberRef, stringRef, affected } from "@fest-lib/object";
-import { toRef, deref, $getValue } from "@fest-lib/core";
+import { toRef, deref, $getValue, scheduleTask } from "@fest-lib/core";
 import { makeRAFCycle } from "@fest-lib/dom";
 import { setProperty } from "@fest-lib/style-lib";
 import { $extract } from "./CSSTimeline";
@@ -494,7 +494,7 @@ export const animateByTimeline = async (source: HTMLElement, properties = {}, ti
     //
     const scheduler = makeRAFCycle();
     const  everyCb  = ()=>Object.entries(properties)?.forEach?.(renderCb);
-    return affected(timeline, (val: any) => scheduler?.schedule?.(everyCb));
+    return affected(timeline, (val: any) => scheduleTask(everyCb));
 }
 
 

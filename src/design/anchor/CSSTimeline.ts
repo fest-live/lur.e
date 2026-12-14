@@ -9,7 +9,7 @@ export const $extract = Symbol.for("__extract");
 export const $element = Symbol.for("__element");
 
 const schedule = (cb) => {
-    return (typeof scheduler != "undefined") ? scheduler?.yield?.()?.then?.(cb) : queueMicrotask(cb);
+    return hasSchedulerYield() ? afterYield(cb) : queueMicrotask(cb);
 }
 
 //
