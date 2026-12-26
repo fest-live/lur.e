@@ -324,9 +324,19 @@ const pickFilesViaInput = (options: {
             input.setAttribute("directory", "");
             input.multiple = true;
         }
-        const finish = (files: File[]) => resolve(files);
+        input.style.position = "fixed";
+        input.style.inlineSize = "1px";
+        input.style.blockSize = "1px";
+        input.style.opacity = "0";
+        input.style.pointerEvents = "none";
+        const cleanup = () => input.remove();
+        const finish = (files: File[]) => {
+            cleanup();
+            resolve(files);
+        };
         input.addEventListener("change", () => finish(Array.from(input.files || [])), { once: true });
         input.addEventListener("cancel", () => finish([]), { once: true });
+        document.body.append(input);
         input.click();
     });
 
