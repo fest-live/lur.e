@@ -50,22 +50,26 @@ const currentOrientNumber = (): number => {
     }
 };
 
-const fitBuffer = (cssW: number, cssH: number, dpr: number): { width: number; height: number } => {
-    let width = Math.max(1, Math.round(cssW * dpr));
-    let height = Math.max(1, Math.round(cssH * dpr));
-    const dimScale = Math.min(1, MAX_CANVAS_DIMENSION / Math.max(width, height));
-    if (dimScale < 1) {
-        width = Math.max(1, Math.floor(width * dimScale));
-        height = Math.max(1, Math.floor(height * dimScale));
+const clampBuffer = (pxW: number, pxH: number): { width: number; height: number } => {
+    let width = Math.max(1, pxW);
+    let height = Math.max(1, pxH);
+    const maxDim = Math.max(width, height);
+    if (maxDim > MAX_CANVAS_DIMENSION) {
+        const scale = MAX_CANVAS_DIMENSION / maxDim;
+        width *= scale;
+        height *= scale;
     }
     const pixels = width * height;
     if (pixels > MAX_CANVAS_PIXELS) {
         const scale = Math.sqrt(MAX_CANVAS_PIXELS / pixels);
-        width = Math.max(1, Math.floor(width * scale));
-        height = Math.max(1, Math.floor(height * scale));
+        width *= scale;
+        height *= scale;
     }
-    return { width, height };
+    return { width: Math.max(1, Math.floor(width)), height: Math.max(1, Math.floor(height)) };
 };
+
+const fitBuffer = (cssW: number, cssH: number, dpr: number): { width: number; height: number } =>
+    clampBuffer(Math.round(cssW * dpr), Math.round(cssH * dpr));
 
 const markLayer = (host: HTMLElement, mode: HtmlCanvasMode, layer?: string): void => {
     host.classList.add("u2-canvas-layer");
@@ -209,13 +213,27 @@ export const createHtmlInCanvasLayer = (options: HtmlInCanvasOptions = {}): Html
     const draw = (): void => {
         if (disposed || !contentEl || !contentEl.isConnected || !canvas.isConnected) return;
         const rect = contentEl.getBoundingClientRect();
-        const cssW = rect.width || contentEl.offsetWidth || canvas.clientWidth;
-        const cssH = rect.height || contentEl.offsetHeight || canvas.clientHeight;
-        if (!(cssW > 0.5 && cssH > 0.5)) return;
+        const cssW = contentEl.offsetWidth || rect.width || canvas.clientWidth;
+        const cssH = contentEl.offsetHeight || rect.height || canvas.clientHeight;
+        if (!(cssW > 0.5 && cssH > 0.5) || !(canvas.width > 0 && canvas.height > 0)) return;
         try {
-            ctx.reset?.();
+            /*
+             * WHY: contain-fit with uniform scale preserves the element aspect ratio
+             * when the canvas box/buffer differs from the drawable subtree size.
+             */
+            const scale = Math.min(canvas.width / cssW, canvas.height / cssH);
+            const drawW = cssW * scale;
+            const drawH = cssH * scale;
+            const offsetX = (canvas.width - drawW) / 2;
+            const offsetY = (canvas.height - drawH) / 2;
+            if (typeof ctx.reset === "function") {
+                ctx.reset();
+            } else {
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
             ctx.save();
-            ctx.scale(canvas.width / cssW, canvas.height / cssH);
+            ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY);
             if (modern) {
                 ctx.drawElementImage?.(contentEl, 0, 0, cssW, cssH);
             } else {
@@ -224,10 +242,10 @@ export const createHtmlInCanvasLayer = (options: HtmlInCanvasOptions = {}): Html
                     ctx.setHitTestRegions([{
                         element: contentEl,
                         rect: {
-                            x: 0,
-                            y: 0,
-                            width: contentEl.offsetWidth * (window.devicePixelRatio || 1),
-                            height: contentEl.offsetHeight * (window.devicePixelRatio || 1),
+                            x: offsetX,
+                            y: offsetY,
+                            width: drawW,
+                            height: drawH,
                         },
                     }]);
                 }
@@ -312,13 +330,9 @@ export const createHtmlInCanvasLayer = (options: HtmlInCanvasOptions = {}): Html
         let width: number;
         let height: number;
         if (dpc && dpc.inlineSize > 0 && dpc.blockSize > 0) {
-            width = Math.min(MAX_CANVAS_DIMENSION, Math.max(1, Math.round(dpc.inlineSize)));
-            height = Math.min(MAX_CANVAS_DIMENSION, Math.max(1, Math.round(dpc.blockSize)));
-            if (width * height > MAX_CANVAS_PIXELS) {
-                const fitted = fitBuffer(cssW, cssH, dpr);
-                width = fitted.width;
-                height = fitted.height;
-            }
+            const fitted = clampBuffer(dpc.inlineSize, dpc.blockSize);
+            width = fitted.width;
+            height = fitted.height;
         } else {
             const fitted = fitBuffer(cssW, cssH, dpr);
             width = fitted.width;
