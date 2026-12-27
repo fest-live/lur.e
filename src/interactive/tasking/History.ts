@@ -279,19 +279,35 @@ export const initHistory = (initialView: string = "") => {
     });
 };
 
+
+/** Normalize view refs/unknown values before hash operations (callers sometimes pass refs/objects). */
+const normalizeHistoryView = (value: unknown): string => {
+    if (typeof value === "string") return value;
+    if (value == null) return "";
+    if (typeof value === "object" && "value" in (value as Record<string, unknown>)) {
+        const inner = (value as { value?: unknown }).value;
+        if (typeof inner === "string") return inner;
+        if (inner == null) return "";
+        return String(inner);
+    }
+    return String(value);
+};
+
 //
 const updateReactiveState = (action?: NavigationAction, view?: string) => {
     const current = getCurrentState();
     historyState.index = current.index || 0;
     historyState.length = history.length;
     historyState.action = action || "POP";
-    historyState.view = view || current.view || location.hash;
+    historyState.view = normalizeHistoryView(view) || normalizeHistoryView(current.view) || location.hash;
     historyState.canBack = historyState.index > 0;
 };
 
 // Navigation helpers
 export const navigate = (view: string, replace: boolean = false) => {
-    const hash = view.startsWith("#") ? view : `#${view}`;
+    const normalizedView = normalizeHistoryView(view);
+    if (!normalizedView) return;
+    const hash = normalizedView.startsWith("#") ? normalizedView : `#${normalizedView}`;
 
     // Optimization: if replacing, check if we are just going back to previous view
     if (replace && historyState?.index > 0) {
@@ -333,9 +349,9 @@ export const historyViewRef = (initialValue: string = `#${location.hash?.replace
             return;
         }
 
-        let nextValue = view;
+        let nextValue = normalizeHistoryView(view);
         if (options.withoutHashPrefix) {
-            nextValue = view.replace(/^#/, "");
+            nextValue = nextValue.replace(/^#/, "");
         }
 
         if (internal.value !== nextValue) {
@@ -350,9 +366,9 @@ export const historyViewRef = (initialValue: string = `#${location.hash?.replace
     affected([internal, "value"], (val: string) => {
         if (isUpdatingFromHistory) return; // Prevent circular update
 
-        let viewToNavigate = val;
-        if (options.withoutHashPrefix && !val.startsWith("#")) {
-            viewToNavigate = `#${val}`;
+        let viewToNavigate = normalizeHistoryView(val);
+        if (options.withoutHashPrefix && !viewToNavigate.startsWith("#")) {
+            viewToNavigate = `#${viewToNavigate}`;
         }
 
         if (historyState.view !== viewToNavigate) {
