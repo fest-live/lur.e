@@ -242,7 +242,19 @@ export const createRemoteProvideBackend = (root: string, transport: RemoteFsTran
 
 let remoteTransport: Promise<RemoteFsTransport | null> | null = null;
 
+const isBrowserExtensionPage = (): boolean => {
+    try {
+        if (typeof location === "undefined") return false;
+        return /^(?:chrome|moz|safari-web|edge)-extension:$/i.test(location.protocol);
+    } catch {
+        return false;
+    }
+};
+
 export const ensureRemoteMountedFs = (): Promise<RemoteFsTransport | null> => {
+    // Extension pages have no `/ssre/fs` endpoint; probing the extension origin
+    // only produces `POST chrome-extension://…/ssre/fs ERR_FILE_NOT_FOUND`.
+    if (isBrowserExtensionPage()) return Promise.resolve(null);
     remoteTransport ??= connectRemoteMountedFs().then((transport) => {
         if (!transport) return null;
         return transport.request({ op: "mounts" }).then((resp) => {
