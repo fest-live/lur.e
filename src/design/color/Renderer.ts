@@ -187,6 +187,13 @@ export const createHtmlInCanvasLayer = (options: HtmlInCanvasOptions = {}): Html
     canvas.style.setProperty("max-block-size", "none");
     canvas.style.setProperty("box-sizing", "border-box");
     canvas.style.setProperty("overflow", "hidden");
+    /*
+     * WHY: normalize sets `:where(canvas) { font-size:0; line-height:0 }`; this canvas
+     * is a layout host, so views must inherit normal typography from ui-window/body.
+     */
+    canvas.style.setProperty("font-size", "inherit");
+    canvas.style.setProperty("line-height", "inherit");
+    canvas.style.setProperty("font-family", "inherit");
 
     let disposed = false;
     let contentEl: HTMLElement | null = null;
