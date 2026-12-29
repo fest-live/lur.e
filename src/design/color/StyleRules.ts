@@ -37,7 +37,6 @@ export const updateThemeBase = async (originColor: string | null = null) => {
     //
     if (!isValidColor(seed)) return;
     registerColorProperty("--color-primary", seed);
-    registerColorProperty("--base-color", seed);
     registerColorProperty("--wf-md-primary", seed);
     registerColorProperty("--wf-md-seed", seed);
     E(document.documentElement, {
@@ -46,7 +45,6 @@ export const updateThemeBase = async (originColor: string | null = null) => {
             ...(seed
                 ? {
                       "--color-primary": seed,
-                      "--base-color": seed,
                       "--wf-md-primary": seed,
                       "--wf-md-seed": seed,
                   }
@@ -55,7 +53,6 @@ export const updateThemeBase = async (originColor: string | null = null) => {
     });
     const globalQuery = Q("body, html, .wf-demo-root, ui-window, .view-explorer, [data-view='explorer'], .view-viewer, [data-view='viewer'], .view-settings, [data-view='settings'], .cw-network-view, .cw-network-view-host");
     globalQuery.style.setProperty("--color-primary", seed);
-    globalQuery.style.setProperty("--base-color", seed);
     globalQuery.style.setProperty("--wf-md-primary", seed);
     globalQuery.style.setProperty("--wf-md-seed", seed);
     if (seed) {
