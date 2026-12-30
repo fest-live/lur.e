@@ -29,6 +29,8 @@ export type HtmlInCanvasOptions = {
     interactive?: boolean;
     ariaLabel?: string;
     onOrient?: (orientation: number) => void;
+    /** Optional clipped underlay painter (CSS px relative to contentEl) before drawable content. */
+    paintUnderlay?: (ctx: CanvasRenderingContext2D, contentEl: HTMLElement) => void;
 };
 
 export type HtmlInCanvasLayer = {
@@ -241,6 +243,13 @@ export const createHtmlInCanvasLayer = (options: HtmlInCanvasOptions = {}): Html
             }
             ctx.save();
             ctx.setTransform(scale, 0, 0, scale, offsetX, offsetY);
+            if (options.paintUnderlay) {
+                try {
+                    options.paintUnderlay(ctx, contentEl);
+                } catch {
+                    /* optional canvas backdrop underlay */
+                }
+            }
             if (modern) {
                 ctx.drawElementImage?.(contentEl, 0, 0, cssW, cssH);
             } else {
